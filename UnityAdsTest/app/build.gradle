@@ -1,9 +1,9 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'com.example.adstest'
+    namespace 'com.esp.falcon'
     compileSdk 36
     defaultConfig {
-        applicationId "com.example.adstest"
+        applicationId "com.esp.falcon"
         minSdk 24
         targetSdk 36
         versionCode 1

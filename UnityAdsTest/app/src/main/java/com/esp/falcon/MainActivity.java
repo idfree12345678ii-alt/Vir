@@ -1,4 +1,4 @@
-package com.example.adstest;
+package com.esp.falcon;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -6,7 +6,6 @@ import android.widget.*;
 import com.unity3d.ads.*;
 
 public class MainActivity extends Activity {
-    // Hamesha true: yeh sirf testing app hai
     private static final boolean TEST_MODE = false;
     private TextView log;
     private Button init, load, show;
@@ -23,12 +22,12 @@ public class MainActivity extends Activity {
         box.setPadding(40, 120, 40, 40);
 
         gameId = field(box, "Unity Game ID (Android)", "800565705");
-        unitId = field(box, "Ad Unit ID", "Interstitial_Android");
+        unitId = field(box, "Ad Unit ID", "BP_Rewarded_Android");
         rewarded = new CheckBox(this);
         rewarded.setText("Rewarded ad");
         box.addView(rewarded);
         rewarded.setOnCheckedChangeListener((v, on) -> {
-            unitId.setText(on ? "Rewarded_Android" : "Interstitial_Android");
+            unitId.setText(on ? "BP_Rewarded_Android" : "BP_Rewarded_Android");
             ad = null;
             rewardedAd = null;
             show.setEnabled(false);
@@ -52,7 +51,7 @@ public class MainActivity extends Activity {
         String id = gameId.getText().toString().trim();
         if (id.isEmpty()) { say("Game ID daalein"); return; }
         init.setEnabled(false);
-        say("Initializing (test mode)...");
+        say("Initializing...");
         InitializationConfiguration config = new InitializationConfiguration.Builder(id)
                 .withTestMode(TEST_MODE)
                 .build();
@@ -116,7 +115,7 @@ public class MainActivity extends Activity {
                 @Override
                 public void onClicked(RewardedAd a) { say("Ad click"); }
                 @Override
-                public void onRewarded(RewardedAd a) { say("Reward mila (test)"); }
+                public void onRewarded(RewardedAd a) { say("Reward mila"); }
                 @Override
                 public void onCompleted(RewardedAd a, ShowFinishState state) { done("Ad khatam: " + state); }
                 @Override
