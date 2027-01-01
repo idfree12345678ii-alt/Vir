@@ -7,7 +7,7 @@ import com.unity3d.ads.*;
 
 public class MainActivity extends Activity {
     // Hamesha true: yeh sirf testing app hai
-    private static final boolean TEST_MODE = true;
+    private static final boolean TEST_MODE = false;
     private TextView log;
     private Button init, load, show;
     private EditText gameId, unitId;
