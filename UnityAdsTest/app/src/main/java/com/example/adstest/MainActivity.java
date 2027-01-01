@@ -23,12 +23,12 @@ public class MainActivity extends Activity {
         box.setPadding(40, 120, 40, 40);
 
         gameId = field(box, "Unity Game ID (Android)", "800565705");
-        unitId = field(box, "Ad Unit ID", "Interstitial_Android");
+        unitId = field(box, "Ad Unit ID", "BP_Interstitial_Android");
         rewarded = new CheckBox(this);
         rewarded.setText("Rewarded ad");
         box.addView(rewarded);
         rewarded.setOnCheckedChangeListener((v, on) -> {
-            unitId.setText(on ? "Rewarded_Android" : "Interstitial_Android");
+            unitId.setText(on ? "BP_Rewarded_Android" : "BP_Interstitial_Android");
             ad = null;
             rewardedAd = null;
             show.setEnabled(false);
